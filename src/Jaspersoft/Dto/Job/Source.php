@@ -1,6 +1,7 @@
 <?php
 namespace Jaspersoft\Dto\Job;
 
+#[\AllowDynamicProperties]
 class Source
 {
 

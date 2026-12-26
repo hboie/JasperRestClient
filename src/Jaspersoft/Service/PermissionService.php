@@ -25,7 +25,7 @@ class PermissionService
         $result = array();
         $data_array = json_decode($json_data);
         foreach ($data_array->permission as $perm) {
-            $result[] = @new RepositoryPermission($perm->uri, $perm->recipient, $perm->mask);
+            $result[] = new RepositoryPermission($perm->uri ?? null, $perm->recipient ?? null, $perm->mask ?? null);
         }
         return $result;
     }

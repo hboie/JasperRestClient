@@ -4,7 +4,12 @@ namespace Jaspersoft\Dto\Resource;
 /**
  * Class Resource
  * @package Jaspersoft\Dto\Resource
+ *
+ * Note: createFromJSON() assigns all fields returned by the server to the DTO,
+ * including fields not declared in the class. Dynamic properties are deprecated
+ * since PHP 8.2, hence the attribute below (inherited by all subclasses).
  */
+#[\AllowDynamicProperties]
 class Resource
 {
     public $uri;

@@ -8,6 +8,7 @@ namespace Jaspersoft\Dto\ReportExecution;
  * Class Execution
  * @package Jaspersoft\Dto\ReportExecution
  */
+#[\AllowDynamicProperties]
 class Execution
 {
 

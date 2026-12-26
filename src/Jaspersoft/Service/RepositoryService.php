@@ -29,7 +29,7 @@ class RepositoryService
         $this->base_url = $client->getURL();
     }
 
-    private function makeUrl(RepositorySearchCriteria $criteria = null, $uri = null, $expanded = null)
+    private function makeUrl(?RepositorySearchCriteria $criteria = null, $uri = null, $expanded = null)
     {
         $result = $this->base_url . '/resources';
         if (!empty($criteria))
@@ -47,7 +47,7 @@ class RepositoryService
      * @param \Jaspersoft\Service\Criteria\RepositorySearchCriteria $criteria
      * @return \Jaspersoft\Service\Result\SearchResourcesResult
      */
-    public function searchResources(RepositorySearchCriteria $criteria = null)
+    public function searchResources(?RepositorySearchCriteria $criteria = null)
     {
         $url = self::makeUrl($criteria);
         $response = $this->service->makeRequest($url, array(200, 204), 'GET', null, true, 'application/json', 'application/json');
@@ -77,8 +77,8 @@ class RepositoryService
 
         if( isset($headers['Start-Index']) )
             $startIndex = (int) $headers['Start-Index'];
-        else if( isset($headers['Start-Index']) )
-            $startIndex = (int) $headers['Start-Index'];
+        else if( isset($headers['start-index']) )
+            $startIndex = (int) $headers['start-index'];
         else
             $startIndex = 0;
 

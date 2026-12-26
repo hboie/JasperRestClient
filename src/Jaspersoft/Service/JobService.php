@@ -65,15 +65,15 @@ class JobService
             return $result;
         $jobs = json_decode($resp);
         foreach($jobs->jobsummary as $job) {
-            $result[] = @new JobSummary(
+            $result[] = new JobSummary(
                 $job->id,
                 $job->label,
                 $job->reportUnitURI,
                 $job->version,
                 $job->owner,
-                $job->state->value,
-                $job->state->nextFireTime,
-                $job->state->previousFireTime
+                $job->state->value ?? null,
+                $job->state->nextFireTime ?? null,
+                $job->state->previousFireTime ?? null
             );
         }
         return $result;

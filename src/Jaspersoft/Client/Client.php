@@ -17,8 +17,8 @@ class Client
 {
     private $restReq;
     private $restUrl2;
-	protected $hostname;
-	protected $username;
+    protected $serverUrl;
+    protected $username;
 	protected $password;
 	protected $orgId;
     protected $repositoryService;

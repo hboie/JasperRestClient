@@ -63,15 +63,15 @@ class OrganizationService
             return $result;
         $orgs = json_decode($resp);
         foreach ($orgs->organization as $org) {
-            $result[] = @new Organization($org->alias,
-                $org->id,
-                $org->parentId,
-                $org->tenantName,
-                $org->theme,
-                $org->tenantDesc,
-                $org->tenantFolderUri,
-                $org->tenantNote,
-                $org->tenantUri);
+            $result[] = new Organization($org->alias ?? null,
+                $org->id ?? null,
+                $org->parentId ?? null,
+                $org->tenantName ?? null,
+                $org->theme ?? null,
+                $org->tenantDesc ?? null,
+                $org->tenantFolderUri ?? null,
+                $org->tenantNote ?? null,
+                $org->tenantUri ?? null);
         }
         return $result;
     }
@@ -125,16 +125,16 @@ class OrganizationService
 		$url = self::makeUrl($id);
 		$data = $this->service->prepAndSend($url, array(200, 204), 'GET', null, true, 'application/json', 'application/json');
 		$org = json_decode($data);
-		return @new Organization(
-				$org->alias,
-                $org->id,
-                $org->parentId,
-                $org->tenantName,
-                $org->theme,
-                $org->tenantDesc,
-                $org->tenantFolderUri,
-                $org->tenantNote,
-                $org->tenantUri
+		return new Organization(
+				$org->alias ?? null,
+                $org->id ?? null,
+                $org->parentId ?? null,
+                $org->tenantName ?? null,
+                $org->theme ?? null,
+                $org->tenantDesc ?? null,
+                $org->tenantFolderUri ?? null,
+                $org->tenantNote ?? null,
+                $org->tenantUri ?? null
 			    );
 	}
 }

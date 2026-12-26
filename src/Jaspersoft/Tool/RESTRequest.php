@@ -19,6 +19,8 @@ class RESTRequest
 	protected $file_to_upload = array();
     protected $headers;
     protected $curl_timeout;
+    protected $response_headers;
+    public $errorCode;
 
 	public function __construct ($url = null, $verb = 'GET', $request_body = null)
 	{
@@ -49,7 +51,6 @@ class RESTRequest
      * @param $array array Indexed header array returned by makeRequest
      * @return array
      */
-    public $errorCode;
     public static function splitHeaderArray($array)
     {
         $result = array();
@@ -169,7 +170,7 @@ class RESTRequest
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $this->headers);
 
-        $this->response_body = curl_exec($ch);
+        $this->response_body = $this->executeCurl($ch);
         $this->response_info = curl_getinfo($ch);
 
         curl_close($ch);
@@ -186,7 +187,7 @@ class RESTRequest
 		curl_setopt($ch, CURLOPT_URL, $this->url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-		$this->response_body = curl_exec($ch);
+		$this->response_body = $this->executeCurl($ch);
 		$this->response_info = curl_getinfo($ch);
 
 		curl_close($ch);
@@ -202,7 +203,7 @@ class RESTRequest
 		curl_setopt($ch, CURLOPT_URL, $this->url);
 		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 
-		$this->response_body = curl_exec($ch);
+		$this->response_body = $this->executeCurl($ch);
 		$this->response_info	= curl_getinfo($ch);
 
 		curl_close($ch);
@@ -229,10 +230,30 @@ class RESTRequest
 		$this->doExecute($ch);
 	}
 
+    /**
+     * Executes the cURL handle and throws a meaningful exception if the
+     * request fails on transport level (e.g. timeout, DNS, TLS errors).
+     *
+     * @param \CurlHandle $curlHandle
+     * @return string
+     * @throws RESTRequestException
+     */
+    protected function executeCurl(&$curlHandle)
+    {
+        $response = curl_exec($curlHandle);
+        if ($response === false) {
+            $error = curl_error($curlHandle);
+            $errno = curl_errno($curlHandle);
+            curl_close($curlHandle);
+            throw new RESTRequestException("cURL request failed (" . $errno . "): " . $error);
+        }
+        return $response;
+    }
+
 	protected function doExecute (&$curlHandle)
 	{
 		$this->setCurlOpts($curlHandle);
-        $response = curl_exec($curlHandle);
+        $response = $this->executeCurl($curlHandle);
         $this->response_info = curl_getinfo($curlHandle);
 
         $response = preg_replace("/^(?:HTTP\/1.1 100.*?\\r\\n\\r\\n)+/ms", "", $response);
@@ -491,7 +512,7 @@ class RESTRequest
     }
 
 
-    public function sendBinary($url, $expectedCodes = array(200), $body, $contentType, $contentDisposition, $contentDescription, $verb = "POST")
+    public function sendBinary($url, $expectedCodes, $body, $contentType, $contentDisposition, $contentDescription, $verb = "POST")
     {
         $this->flush();
         $this->setUrl($url);

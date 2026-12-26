@@ -5,6 +5,7 @@ namespace Jaspersoft\Dto\Job;
  * Class MailNotification
  * @package Jaspersoft\Dto\Job
  */
+#[\AllowDynamicProperties]
 class MailNotification
 {
 

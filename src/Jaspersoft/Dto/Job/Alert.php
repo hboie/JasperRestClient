@@ -7,6 +7,7 @@ namespace Jaspersoft\Dto\Job;
  *
  * @package Jaspersoft\Dto\Job
  */
+#[\AllowDynamicProperties]
 class Alert
 {
     /**

@@ -52,7 +52,7 @@ class OptionsService
 	public function updateReportOptions($uri, $controlOptions, $label, $overwrite)
     {
 		$url = $this->restUrl2 . '/reports' . $uri . '/options';
-        $url .= '?' . Util::query_suffix(array('label' => utf8_encode($label), 'overwrite' => $overwrite));
+        $url .= '?' . Util::query_suffix(array('label' => $label, 'overwrite' => $overwrite));
 		$body = json_encode($controlOptions);
 		$data = $this->service->prepAndSend($url, array(200), 'POST', $body, true, 'application/json', 'application/json');
         $data_array = json_decode($data, true);

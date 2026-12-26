@@ -11,7 +11,7 @@ class ResourceServiceException extends \Exception
 
     public function __construct($message = "")
     {
-        $this->message = $message;
+        parent::__construct($message);
     }
 
 } 

@@ -57,7 +57,7 @@ class RoleService
         if ($data === null)
             return $result;
         foreach ($data['role'] as $r)
-            $result[] = @new Role($r['name'], $r['tenantId'], $r['externallyDefined']);
+            $result[] = new Role($r['name'] ?? null, $r['tenantId'] ?? null, $r['externallyDefined'] ?? null);
         return $result;
     }
 	
@@ -74,7 +74,7 @@ class RoleService
         $url = self::makeUrl($organization, $roleName);
         $resp = $this->service->prepAndSend($url, array(200), 'GET', null, true, 'application/json', 'application/json');	
 		$data = json_decode($resp);
-        return @new Role($data->name, $data->tenantId, $data->externallyDefined);
+        return new Role($data->name ?? null, $data->tenantId ?? null, $data->externallyDefined ?? null);
     }
 	
     /**

@@ -47,7 +47,7 @@ class UserService
             $url = $this->restUrl2 . "/organizations/" . $tenantID . "/users/" . $username .
                 "/attributes";
         } else {
-            $url = $this->restUrl2 . "/users" . $username . "/attributes";
+            $url = $this->restUrl2 . "/users/" . $username . "/attributes";
         }
         // Allow for parametrized attribute searches
         if (!empty($attributeNames)) {
@@ -91,11 +91,11 @@ class UserService
         if (!empty($data)) {
             $users = json_decode($data);
             foreach ($users->user as $user) {
-                $result[] = @new UserLookup(
-                    $user->username,
-                    $user->fullName,
-                    $user->externallyDefined,
-                    $user->tenantId
+                $result[] = new UserLookup(
+                    $user->username ?? null,
+                    $user->fullName ?? null,
+                    $user->externallyDefined ?? null,
+                    $user->tenantId ?? null
                 );
             }
         }
@@ -125,18 +125,18 @@ class UserService
         $url = self::makeUserUrl($organization, $username);
         $data = $this->service->prepAndSend($url, array(200, 204), 'GET', null, true, 'application/json', 'application/json');
         $userData = json_decode($data);
-        $result = @new User(
-            $userData->username,
-            $userData->password,
-            $userData->emailAddress,
-            $userData->fullName,
-            $userData->tenantId,
-            $userData->enabled,
-            $userData->externallyDefined,
-            $userData->previousPasswordChangeTime
+        $result = new User(
+            $userData->username ?? null,
+            $userData->password ?? null,
+            $userData->emailAddress ?? null,
+            $userData->fullName ?? null,
+            $userData->tenantId ?? null,
+            $userData->enabled ?? null,
+            $userData->externallyDefined ?? null,
+            $userData->previousPasswordChangeTime ?? null
         );
         foreach ($userData->roles as $role) {
-            $newRole = @new Role($role->name, $role->tenantId, $role->externallyDefined);
+            $newRole = new Role($role->name ?? null, $role->tenantId ?? null, $role->externallyDefined ?? null);
             $result->roles[] = $newRole;
         }
         return $result;
@@ -224,7 +224,7 @@ class UserService
     {
         $url = self::makeAttributeUrl($user->username, $user->tenantId);
         $data = json_encode(array('attribute' => $attributes));
-        $this->service->prepAndSend($url, array(200), 'PUT', $data, 'application/json', 'application/json');
+        $this->service->prepAndSend($url, array(200), 'PUT', $data, false, 'application/json', 'application/json');
     }
 
     /**
