@@ -19,5 +19,8 @@
         "psr-4": {
             "Jaspersoft\\": "src/Jaspersoft/"
         }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0"
     }
 }

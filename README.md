@@ -74,6 +74,25 @@ JasperReports Server instance (configured in `tests/test.properties`). They crea
 and delete resources on the server and are therefore _not intended to be run
 against a production server!_
 
+The test suite has been adapted to run against the **Community Edition** (CE);
+the original tests for commercial-only features (organizations, users/roles with
+multi-tenancy, permissions, attributes, domains, jobs) have been removed.
+
+A suitable disposable test server can be set up with Docker using these two
+repositories:
+
+- [hboie/docker-jasperserver-ce](https://github.com/hboie/docker-jasperserver-ce) –
+  builds the JasperReports Server CE images
+- [hboie/jasperserver-ce-deploy](https://github.com/hboie/jasperserver-ce-deploy) –
+  docker-compose deployment (JRS + PostgreSQL)
+
+Note: some tests require the JasperReports Server sample data. To install it,
+enable `JRS_LOAD_SAMPLES: "true"` for the init container in the deployment's
+`docker-compose.yml` _before_ the first initialization (see the deployment
+README for details), e.g.:
+
+    vendor/bin/phpunit
+
 License
 -------
 Copyright &copy; 2005 - 2014 Jaspersoft Corporation. All rights reserved.
